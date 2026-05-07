@@ -1,0 +1,190 @@
+version: "3.9"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Ecommerce Full Stack — docker-compose
+#
+# Services:
+#   app        → Flask application
+#   postgres   → User/order/cart data (PostgreSQL 16)
+#   mongo      → Product catalogue & reviews (MongoDB 7)
+#   redis      → Session / caching (Redis 7)
+#   neo4j      → Product recommendation graph (Neo4j 5)
+#   zookeeper  → Required by Kafka
+#   kafka      → Order event streaming (Kafka 3)
+# ─────────────────────────────────────────────────────────────────────────────
+
+services:
+
+  # ── Flask App ──────────────────────────────────────────────────────────────
+  app:
+    build:
+      context: ./Ecomm
+      dockerfile: ../Dockerfile
+    container_name: ecomm_app
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      # PostgreSQL
+      DB_NAME: ecommerce_database
+      DB_USER: postgres
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-changeme}
+      DB_HOST: postgres
+      DB_PORT: 5432
+
+      # MongoDB
+      MONGO_URI: mongodb://mongo:27017/
+
+      # Redis
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+
+      # Neo4j
+      NEO4J_URI: bolt://neo4j:7687
+      NEO4J_USER: neo4j
+      NEO4J_PASSWORD: ${NEO4J_PASSWORD:-Admin@123}
+
+      # Kafka
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+
+      # Azure AD (fill in .env or override here)
+      AZURE_CLIENT_ID: ${AZURE_CLIENT_ID}
+      AZURE_CLIENT_SECRET: ${AZURE_CLIENT_SECRET}
+      AZURE_TENANT_ID: ${AZURE_TENANT_ID}
+
+      FLASK_ENV: production
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mongo:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      neo4j:
+        condition: service_healthy
+      kafka:
+        condition: service_started
+    volumes:
+      - ./Ecomm/static:/app/static   # serve static files without rebuild
+    networks:
+      - ecomm_net
+
+  # ── PostgreSQL ─────────────────────────────────────────────────────────────
+  postgres:
+    image: postgres:16-alpine
+    container_name: ecomm_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ecommerce_database
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-changeme}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      # Auto-run SQL setup scripts on first init
+      - ./DB_Setup/orders.sql:/docker-entrypoint-initdb.d/01_orders.sql
+      - ./DB_Setup/order_items.sql:/docker-entrypoint-initdb.d/02_order_items.sql
+      - ./DB_Setup/cart.sql:/docker-entrypoint-initdb.d/03_cart.sql
+      - ./DB_Setup/kafka_consumer.sql:/docker-entrypoint-initdb.d/04_kafka_consumer.sql
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d ecommerce_database"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - ecomm_net
+
+  # ── MongoDB ────────────────────────────────────────────────────────────────
+  mongo:
+    image: mongo:7
+    container_name: ecomm_mongo
+    restart: unless-stopped
+    volumes:
+      - mongo_data:/data/db
+    ports:
+      - "27017:27017"
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - ecomm_net
+
+  # ── Redis ──────────────────────────────────────────────────────────────────
+  redis:
+    image: redis:7-alpine
+    container_name: ecomm_redis
+    restart: unless-stopped
+    volumes:
+      - redis_data:/data
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - ecomm_net
+
+  # ── Neo4j ──────────────────────────────────────────────────────────────────
+  neo4j:
+    image: neo4j:5
+    container_name: ecomm_neo4j
+    restart: unless-stopped
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:-Admin@123}
+    volumes:
+      - neo4j_data:/data
+    ports:
+      - "7474:7474"   # Browser UI
+      - "7687:7687"   # Bolt protocol
+    healthcheck:
+      test: ["CMD", "neo4j", "status"]
+      interval: 20s
+      timeout: 10s
+      retries: 5
+    networks:
+      - ecomm_net
+
+  # ── Zookeeper (required by Kafka) ──────────────────────────────────────────
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.6.0
+    container_name: ecomm_zookeeper
+    restart: unless-stopped
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    networks:
+      - ecomm_net
+
+  # ── Kafka ──────────────────────────────────────────────────────────────────
+  kafka:
+    image: confluentinc/cp-kafka:7.6.0
+    container_name: ecomm_kafka
+    restart: unless-stopped
+    depends_on:
+      - zookeeper
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+    ports:
+      - "9092:9092"
+    networks:
+      - ecomm_net
+
+# ─────────────────────────────────────────────────────────────────────────────
+volumes:
+  postgres_data:
+  mongo_data:
+  redis_data:
+  neo4j_data:
+
+networks:
+  ecomm_net:
+    driver: bridge
