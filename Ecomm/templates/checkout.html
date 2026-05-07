@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Checkout</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="top-bar">
+        <h1>Checkout</h1>
+        <button onclick="goCart()">Back to Cart</button>
+    </div>
+
+    <div id="checkout-container"></div>
+    <h3 id="total-amount"></h3>
+    <hr>
+    <h3>Shipping Address</h3>
+
+<div>
+
+    <input type="text" id="address_line1" placeholder="Address Line 1" required><br><br>
+    <input type="text" id="address_line2" placeholder="Address Line 2" ><br><br>
+
+    <select id="country">
+        <option value="India">India</option>
+    </select><br><br>
+
+    <select id="state">
+        <option value="Karnataka">Karnataka</option>
+    </select><br><br>
+
+    <select id="city">
+        <option value="">Select City</option>
+        <option value="Bangalore">Bangalore</option>
+        <option value="Mysore">Mysore</option>
+        <option value="Hassan">Hassan</option>
+        <option value="Mangalore">Mangalore</option>
+        <option value="Hubli">Hubli</option>
+        <option value="Belgaum">Belgaum</option>
+        <option value="Davangere">Davangere</option>
+        <option value="Tumkur">Tumkur</option>
+        <option value="Shimoga">Shimoga</option>
+        <option value="Udupi">Udupi</option>
+    </select><br><br>
+
+    <input type="text" id="postal_code" placeholder="Postal Code"><br><br>
+
+    <input type="text" id="landmark" placeholder="Landmark (Optional)"><br><br>
+
+</div>
+
+<button onclick="placeorder()">Place Order</button>
+
+    <script>
+        function goCart(){
+            window.location.href = "/cart-page";
+        }
+    </script>
+
+    <script src="{{ url_for('static', filename='js/checkout.js') }}"></script>
+
+</body>
+</html>

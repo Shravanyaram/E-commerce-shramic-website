@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Profile</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 40px;
+        }
+
+        .row {
+            margin-bottom: 12px;
+        }
+
+        strong {
+            display: inline-block;
+            width: 150px;
+        }
+
+        input {
+            padding: 6px;
+            width: 250px;
+        }
+
+        button {
+            padding: 8px 15px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Update Profile</h2>
+
+<form id="updateForm">
+
+<div class="row">
+    <strong>Name:</strong>
+    <input type="text" name="user_name" value="{{ user_name }}">
+</div>
+
+<div class="row">
+    <strong>Email:</strong>
+    <input type="email" name="email" value="{{ email }}">
+</div>
+
+<div class="row">
+    <strong>Phone:</strong>
+    <input type="text" name="phone_number" value="{{ phone_number }}">
+</div>
+
+<div class="row">
+    <strong>Gender:</strong>
+    <input type="text" name="gender" value="{{ gender }}">
+</div>
+
+<div class="row">
+    <strong>Date of Birth:</strong>
+    <input type="date" name="date_of_birth" value="{{ date_of_birth }}">
+</div>
+
+<h3>Address</h3>
+
+<div class="row">
+    <strong>Line 1:</strong>
+    <input type="text" name="address_line1" value="{{ address.address_line1 }}">
+</div>
+
+<div class="row">
+    <strong>Line 2:</strong>
+    <input type="text" name="address_line2" value="{{ address.address_line2 }}">
+</div>
+
+<div class="row">
+    <strong>City:</strong>
+    <input type="text" name="city" value="{{ address.city }}">
+</div>
+
+<div class="row">
+    <strong>State:</strong>
+    <input type="text" name="state" value="{{ address.state }}">
+</div>
+
+<div class="row">
+    <strong>Country:</strong>
+    <input type="text" name="country" value="{{ address.country }}">
+</div>
+
+<div class="row">
+    <strong>Postal Code:</strong>
+    <input type="text" name="postal_code" value="{{ address.postal_code }}">
+</div>
+
+<div class="row">
+    <strong>Landmark:</strong>
+    <input type="text" name="landmark" value="{{ address.landmark }}">
+</div>
+
+<button type="submit">Save Changes</button>
+<button type="button" onclick="goBack()">Cancel</button>
+
+</form>
+
+<script>
+document.getElementById("updateForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const formData = new FormData(this);
+    const data = Object.fromEntries(formData.entries());
+
+    fetch("/update-profile", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(data)
+    })
+    .then(res => res.json())
+    .then(data => {
+        alert(data.message);
+        window.location.href = "/profile-page";
+    });
+});
+
+function goBack(){
+    window.location.href = "/profile-page";
+}
+</script>
+
+</body>
+</html>

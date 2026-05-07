@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Product</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5efee;
+        }
+
+        .admin-container {
+            width: 900px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 6px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        label {
+            font-weight: 600;
+        }
+
+        input, textarea {
+            padding: 8px 10px;
+            font-size: 14px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            width: 100%;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 60px;
+        }
+
+        .hint {
+            grid-column: 2 / 3;
+            font-size: 12px;
+            color: #666;
+            margin-top: 4px;
+        }
+
+        .btn-row {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        button {
+            padding: 10px 25px;
+            background: #ff6b6b;
+            border: none;
+            color: white;
+            font-size: 15px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #ff4c4c;
+        }
+
+        #message {
+            margin-top: 15px;
+            text-align: center;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <button onclick="goHome()">Home</button>
+    </div>
+<div class="admin-container">
+    <h2>Add Product</h2>
+
+    <form id="addProductForm">
+
+        <div class="form-row">
+            <label>Product Name</label>
+            <input type="text" id="name" required>
+        </div>
+
+        <div class="form-row">
+            <label>Price</label>
+            <input type="number" id="price" required>
+        </div>
+
+        <div class="form-row">
+    <label>Category</label>
+    <select id="category" required>
+        <option value="">Select Category</option>
+        <option value="electronics">Electronics</option>
+        <option value="audio">Audio</option>
+        <option value="accessories">Accessories</option>
+        <option value="appliances">Appliances</option>
+        <option value="gaming">Gaming</option>
+        <option value="mobiles">Mobiles</option>
+        <option value="computers">Computers</option>
+        <option value="wearables">Wearables</option>
+        <option value="home_kitchen">Home & Kitchen</option>
+        <option value="cameras">Cameras</option>
+    </select>
+</div>
+
+        <div class="form-row">
+            <label>Stock</label>
+            <input type="number" id="stock" required>
+        </div>
+
+        <div class="form-row">
+            <label>Description</label>
+            <textarea id="description"></textarea>
+        </div>
+
+        <div class="form-row">
+            <label>Specifications</label>
+            <input type="text" id="attributes">
+        </div>
+
+        <div class="hint">
+            Format: <b>spec_name=value, spec_name=value</b><br>
+            Example: <i>color=black, ram=8GB, storage=128GB</i>
+        </div>
+
+        <div class="form-row">
+    <label>Image Links</label>
+    <input type="text" id="images_link">
+</div>
+
+<div class="hint">
+    Format: <b>image_url, image_url</b><br>
+    Example: <i>https://img1?aJYbKn, https://img2?IOsgtHSN</i>
+</div>
+
+        <div class="btn-row">
+            <button type="submit">Add Product</button>
+        </div>
+
+        <p id="message"></p>
+    </form>
+</div>
+<script>
+        function goHome(){
+            window.location.href="/admin"
+        }
+    </script>
+<script src="/static/js/admin/add_product.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Orders</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="top-bar">
+        <button onclick="goHome()">Home</button>
+    </div>  
+<h2>All Orders</h2>
+
+<table border="1" cellpadding="10" cellspacing="0">
+    <thead>
+        <tr>
+            <th>Order ID</th>
+            <th>User ID</th>
+            <th>Status</th>
+            <th>Ordered At</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody id="orders-table-body">
+    </tbody>
+</table>
+
+<script src="{{ url_for('static', filename='js/admin/admin_orders.js') }}"></script>
+<script>
+        function goHome(){
+            window.location.href="/admin"
+        }
+    </script>
+</body>
+</html>

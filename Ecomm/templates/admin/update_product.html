@@ -1,0 +1,174 @@
+    <!DOCTYPE html>
+<html>
+<head>
+    <title>Update Product</title>
+    <style>
+.update-form {
+    max-width: 700px;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.update-form label {
+    font-weight: bold;
+}
+
+.update-form input,
+.update-form textarea,
+.update-form select {
+    width: 100%;
+    padding: 6px;
+}
+
+.update-form button {
+    grid-column: span 2;
+    width: 150px;
+    padding: 8px;
+    margin-top: 10px;
+}
+
+.product-table {
+    width: 80%;
+    border-collapse: collapse;
+}
+
+.product-table th,
+.product-table td {
+    border: 1px solid #ccc;
+    padding: 8px;
+    text-align: center;
+}
+
+.product-table th {
+    background-color: #f4f4f4;
+}
+</style>
+</head>
+<body>
+    <div class="top-bar">
+        <button onclick="goHome()">Home</button>
+    </div>
+<h2>Update Product</h2>
+
+<div class="update-form">
+    <label>Product ID</label>
+    <select id="productIdSelect"></select>
+
+    <label>New Name</label>
+    <input type="text" id="newName">
+
+    <label>New Price</label>
+    <input type="number" id="newPrice">
+
+    <label>New Stock</label>
+    <input type="number" id="newStock">
+
+    <label>New Image Link</label>
+    <textarea id="newImageLink" rows="2"></textarea>
+
+    <label>New Description</label>
+    <textarea id="newDescription" rows="3"></textarea>
+
+    <button onclick="updateProduct()">Update</button>
+</div>
+
+<hr>
+
+<h3>Existing Products</h3>
+
+<table class="product-table">
+    <thead>
+        <tr>
+            <th>Product ID</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Stock</th>
+        </tr>
+    </thead>
+    <tbody id="productTableBody">
+    </tbody>
+</table>
+<p id="message"></p>
+
+<script src="/static/js/admin/update_product.js"></script>
+<script>
+async function loadProducts() {
+    const res = await fetch('/products');
+
+    if (!res.ok) {
+        alert("Failed to load products");
+        return;
+    }
+
+    const data = await res.json();
+    const products = data.products; // IMPORTANT
+
+    const select = document.getElementById("productIdSelect");
+    const tableBody = document.getElementById("productTableBody");
+
+    select.innerHTML = "";
+    tableBody.innerHTML = "";
+
+    products.forEach(p => {
+        // dropdown
+        const opt = document.createElement("option");
+        opt.value = p.product_id;
+        opt.textContent = p.product_id;
+        select.appendChild(opt);
+
+        // table
+        tableBody.innerHTML += `
+            <tr>
+                <td>${p.product_id}</td>
+                <td>${p.name}</td>
+                <td>${p.price}</td>
+                <td>${p.stock}</td>
+            </tr>
+        `;
+    });
+}
+
+async function updateProduct() {
+    const productId = document.getElementById("productIdSelect").value;
+
+    const payload = {};
+
+    const name = document.getElementById("newName").value.trim();
+    const price = document.getElementById("newPrice").value;
+    const stock = document.getElementById("newStock").value;
+    const image = document.getElementById("newImageLink").value.trim();
+    const desc = document.getElementById("newDescription").value.trim();
+
+    if (name) payload.name = name;
+    if (price) payload.price = Number(price);
+    if (stock) payload.stock = Number(stock);
+    if (image) payload.images_link = [image];   // IMPORTANT
+    if (desc) payload.description = desc;
+
+    if (Object.keys(payload).length === 0) {
+        alert("Nothing to update");
+        return;
+    }
+
+    const res = await fetch(`/admin/product/update/${productId}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+    });
+
+    const result = await res.json();
+    loadProducts();
+    alert(result.message || "Updated");
+}
+
+        function goHome(){
+            window.location.href="/admin"
+        }
+   
+loadProducts();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your Cart</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="top-bar">
+        <h1>Your Cart</h1>
+        <button onclick="goHome()">Home</button>
+    </div>
+
+    <div id="cart-container"></div>
+
+    <div class="total-section">
+        <h3 id="total-amount"></h3>
+        <button onclick="checkout()">Checkout</button>
+    </div>
+
+    <script>
+        function goHome(){
+            window.location.href = "/home";
+        }
+
+        function checkout(){
+            window.location.href = "/checkout-page";
+        }
+    </script>
+
+    <script src="{{ url_for('static', filename='js/cart.js') }}"></script>
+
+</body>
+</html>

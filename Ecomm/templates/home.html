@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Home</title>
+    <link rel="stylesheet" href="static/css/style.css">
+</head>
+
+<body>
+    <div style=" display: flex; justify-content: flex-end; height: 15px;">
+        <h4>Hii.. {{username}}</h4>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; align-items: center; padding:1px;">
+        <h1>Products</h1>
+        <div style="margin: 15px 0;">
+            <input type="text" id="searchInput" placeholder="Search products..." style="padding:8px; width:250px;">
+            <button onclick="searchProducts()" style="padding:8px;">Search</button>
+        </div>
+        <div>
+            <button onclick="goToCart()" id="cart-btn">Cart (<span id="cart-count">0</span>)</button>
+            <button onclick="goToOrders()">My Orders</button>
+            <button onclick="goTologout()">Logout</button>
+            <button onclick="goToprofile()">profile</button>
+
+        </div>
+    </div>
+
+    <div class="grid" id="product-container"></div>
+
+    <hr>
+    <h2 style="margin-top:40px;">Recommended For You</h2>
+    <div class="grid" id="recommend-container"></div>
+
+
+    <div class="grid" id="product-container"></div>
+    <script>
+        function goToCart() {
+            window.location.href = '/cart-page'
+        }
+        function goToOrders() {
+            window.location.href = '/orders-page'
+        }
+
+        function viewProduct(product_id) {
+            window.location.href = "/product-page/" + product_id
+        }
+        function goTologout() {
+            window.location.href = "/logout"
+        }
+        function goToprofile() {
+            window.location.href = "/profile-page"
+        }
+
+
+    </script>
+    <script src="static/js/home.js"></script>
+</body>
+
+</html>

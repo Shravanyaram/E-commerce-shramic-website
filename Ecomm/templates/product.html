@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Details</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div style="display:flex; justify-content:space-between; align-items: center; padding:10px;">
+    <div style="display: flex; align-items: center; justify-content: center;">
+    <button onclick="goHome()" style="margin-right: 15px;">Home</button>
+</div>
+<div>
+            <button onclick="goToCart()" id="cart-btn">Cart (<span id="cart-count">0</span>)</button>
+    <button onclick="goToOrders()">My Orders</button>
+</div>
+</div>
+
+
+    <div id="product-container" style="margin-top: 50px; margin-bottom: 50px;"></div>
+<hr>
+<h3>Customers Also Bought</h3>
+<div class="grid" id="recommend-container"></div>
+    <script>
+        var productId = {{ product_id }};
+        function goHome(){
+            window.location.href="/home"
+        }
+        function goToCart(){
+            window.location.href="/cart-page"
+        }
+    </script>
+ 
+    <script src="{{ url_for('static', filename='js/product.js') }}"></script>
+
+</body>
+</html>

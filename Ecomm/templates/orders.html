@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Orders</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="top-bar">
+        <h1>My Orders</h1>
+        <button onclick="goHome()">Home</button>
+    </div>
+
+    <div id="orders-container"></div>
+
+    <script>
+        function goHome(){
+            window.location.href="/home"
+        }
+    </script>
+
+    <script src="{{ url_for('static', filename='js/orders.js') }}"></script>
+</body>
+</html>

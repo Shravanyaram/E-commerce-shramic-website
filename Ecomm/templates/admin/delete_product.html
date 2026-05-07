@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delete Product</title>
+    <style>
+        table {
+            width: 70%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+        }
+        th {
+            background-color: #f4f4f4;
+        }
+        input {
+            width: 250px;
+            height: 35px;
+            font-size: 16px;
+        }
+        button {
+            padding: 8px 18px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <button onclick="goHome()">Home</button>
+    </div>
+    <h3>Delete Product</h3>
+    <input type="number" id="product_id" placeholder="Enter Product ID">
+    <button onclick="deleteProduct()">Delete</button>
+    
+<h2>Active Products</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Product ID</th>
+            <th>Name</th>
+            <th>Stock</th>
+        </tr>
+    </thead>
+    <tbody id="productTable">
+        <!-- JS fills this -->
+    </tbody>
+</table>
+
+
+<script>
+        function goHome(){
+            window.location.href="/admin"
+        }
+    </script>
+<script src="/static/js/admin/delete_product.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Profile</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 40px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        .section {
+            margin-bottom: 25px;
+        }
+
+        .row {
+            margin-bottom: 8px;
+        }
+
+        strong {
+            display: inline-block;
+            width: 150px;
+        }
+    </style>
+</head>
+<body>
+<div style=" display: flex; justify-content: flex-end; height: 15px;">
+    </div>
+    <div style="display:flex; justify-content:space-between; align-items: center; padding:1px;">
+        <h2>User Profile</h2>
+        <div>
+            <button onclick="goToCart()" id="cart-btn">Cart (<span id="cart-count">0</span>)</button>
+            <button onclick="goToOrders()">My Orders</button>
+            <button onclick="goTologout()">Logout</button>
+        </div>
+    </div>
+
+<div class="section">
+    <h3>Basic Information</h3>
+
+    <div class="row"><strong>Name:</strong> {{ user_name or "-" }}</div>
+    <div class="row"><strong>Email:</strong> {{ email or "-" }}</div>
+    <div class="row"><strong>Phone:</strong> {{ phone_number or "-" }}</div>
+    <div class="row"><strong>Gender:</strong> {{ gender or "-" }}</div>
+    <div class="row"><strong>Date of Birth:</strong> {{ date_of_birth or "-" }}</div>
+</div>
+
+<div class="section">
+    <h3>Address</h3>
+
+    <div class="row"><strong>Line 1:</strong> {{ address.address_line1 or "-" }}</div>
+    <div class="row"><strong>Line 2:</strong> {{ address.address_line2 or "-" }}</div>
+    <div class="row"><strong>City:</strong> {{ address.city or "-" }}</div>
+    <div class="row"><strong>State:</strong> {{ address.state or "-" }}</div>
+    <div class="row"><strong>Country:</strong> {{ address.country or "-" }}</div>
+    <div class="row"><strong>Postal Code:</strong> {{ address.postal_code or "-" }}</div>
+    <div class="row"><strong>Landmark:</strong> {{ address.landmark or "-" }}</div>
+</div>
+<button onclick="goToUpdateProfile()">Update Profile</button>
+
+<script>
+    
+function updateCartCount(){
+    fetch('/cart')
+    .then(res=>res.json())
+    .then(data=>{
+        var totalCount=0;
+         for(var i=0; i<data.items.length; i++){
+            totalCount+=1;
+        }
+        document.getElementById("cart-count").innerText=totalCount;
+    });
+}
+
+updateCartCount()
+
+function goToCart() {
+            window.location.href = '/cart-page'
+        }
+    function goToOrders() {
+            window.location.href = '/orders-page'
+        }
+     
+    function goTologout() {
+            window.location.href = "/logout" 
+        }
+
+        
+function goToUpdateProfile(){
+    window.location.href = "/update-profile-page"
+}
+
+</script>
+</body>
+</html>

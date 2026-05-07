@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5efee;
+        }
+
+        .admin-container {
+            width: 500px;
+            margin: 100px auto;
+            background: #f5efee;
+            padding: 40px;
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 30px;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .admin-btn {
+            padding: 12px;
+            font-size: 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            color: white;
+            background: #2b322d;
+        }
+
+       
+
+        
+    </style>
+</head>
+<body>
+    <div>
+            
+            <button onclick="goTologout()">Logout</button>
+
+        </div>
+<div style=" display: flex; justify-content: flex-end; height: 15px;">
+        <h4 >Admin, {{username}}</h4>
+    </div>
+<div class="admin-container">
+    <h2>Admin Dashboard</h2>
+
+    <div class="btn-group">
+        <button class="admin-btn add" onclick="location.href='/admin/add-product-page'">
+             Add Product
+        </button>
+
+        <button class="admin-btn update" onclick="location.href='/admin/update-product-page'">
+             Update Product
+        </button>
+
+        <button class="admin-btn delete" onclick="location.href='/admin/delete-product-page'">
+             Delete Product
+        </button>
+
+        <button class="admin-btn delete" onclick="location.href='/admin/orders-page'">
+             view orders
+        </button>
+    </div>
+</div>
+<script>
+    function goTologout(){
+        window.location.href='/admin/logout'
+        
+    }
+</script>
+</body>
+</html>
